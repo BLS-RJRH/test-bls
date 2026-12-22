@@ -411,7 +411,8 @@
             });
 
             const isPassed = score >= 7;
-            const statusStr = isPassed ? "ผ่าน" : "ไม่ผ่าน";
+            // กรณี Pre-test ไม่ต้องระบุผลการประเมิน
+            const statusStr = (userData.testType === "Pre-test") ? "" : (isPassed ? "ผ่าน" : "ไม่ผ่าน");
             const timeSpentSeconds = Math.floor((Date.now() - startTime) / 1000);
 
             document.getElementById('resultScoreText').innerText = `คุณทำคะแนนได้ ${score} / 10 คะแนน`;
